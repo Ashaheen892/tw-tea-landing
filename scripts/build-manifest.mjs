@@ -1,0 +1,287 @@
+import { L, px, text, area, plain, color, image, url, collection, buyHint, headerFields, footerFields, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, writeBundle } from "./kit.mjs";
+
+const IMG = {
+  hero: px(5579554, 1100),
+  a: px(416583, 700), b: px(37265792, 700), c: px(20535021, 700), d: px(8329986, 700), e: px(36866814, 700),
+  f: px(8329977, 700), g: px(15841781, 700), h: px(11058429, 700), i: px(12096067, 700), j: px(8474184, 700),
+  k: px(29821014, 600), l: px(39863690, 600), m: px(8951771, 600), n: px(34061552, 600), o: px(34344554, 600),
+  p: px(17859378, 600), q: px(19177909, 600), r: px(8330353, 600), s: px(6694154, 600), u: px(8329340, 600), v: px(19826009, 600),
+  thumb: px(416583, 200),
+};
+
+const components = [
+  {
+    title: "رأس قائمة الشاي",
+    icon: "sicon-store",
+    name: "tea-bar",
+    props: { "min-height": "110px" },
+    fields: headerFields({
+      thumbDesc: "المقاس المقترح 136×104 بكسل. تظهر بحجم ٣٤×٢٦ بكسل.",
+      bars: [
+        ["أوراق شاي كاملة من المزرعة إلى كوبك", "Whole-leaf tea from the garden to your cup", "image", "", IMG.thumb, "right"],
+        ["عيّنة مجانية مع كل طلب", "A free sample with every order", "icon", "sicon-gift", "", "still"],
+        ["شحن مجاني فوق ١٥٠ ر.س", "Free shipping over SAR 150", "icon", "sicon-shipping-fast", "", "right"],
+      ],
+      brand: ["استكانة", "Istikana"], mark: ["دار الشاي منذ ١٤٤٠", "tea house since 1440"],
+      links: [[["النقع", "Brew"], "#brew"], [["كوبك", "Your cup"], "#cup"], [["المزارع", "Gardens"], "#gardens"], [["العلب", "Tins"], "#tins"]],
+      fontDesc: "الافتراضي خط المتجر من سلة. فعّله فقط إذا أردت خط ريم كوفي للعناوين ولطيف للنص.",
+    }),
+  },
+  {
+    title: "واجهة الشاي",
+    icon: "sicon-image",
+    name: "chai-hero",
+    props: { "min-height": "600px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("قطفة الربيع وصلت", "The spring flush is in")),
+      text("title", "العنوان", L("كوب شاي", "A cup of tea")),
+      text("title_accent", "الكلمة الملونة", L("يستحق الجلسة", "worth sitting for")),
+      area("text", "النص", L("أوراق كاملة من مزارع مختارة، نعبئها في علب محكمة تحفظ الرائحة حتى آخر كوب.", "Whole leaves from chosen gardens, packed in sealed tins that keep the aroma to the last cup.")),
+      collection("notes", "ميزة", [text("label", "النص", L("", ""), { max: 30 })], [{ label: L("أوراق كاملة", "Whole leaf") }, { label: L("بدون نكهات صناعية", "No artificial flavour") }, { label: L("قطفة هذا الموسم", "This season's pick") }], 0, 4),
+      image("image", "الصورة", "المقاس المقترح 1000×1000 بكسل. تُقص دائرية.", IMG.hero),
+      plain("price", "السعر (رقم)", "45"),
+      text("button", "نص الزر", L("تسوّق الشاي", "Shop the tea")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "مؤقّت النقع",
+    icon: "sicon-time",
+    name: "brew-timer",
+    props: { "min-height": "480px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("طريقة التحضير", "How to brew")),
+      text("title", "العنوان", L("لكل شاي حرارته ووقته", "Every tea has its heat and time")),
+      area("text", "النص", L("اختر الشاي واضغط ابدأ، ونخبرك متى يصبح جاهزاً.", "Pick the tea, press start and we tell you when it is ready.")),
+      collection("items", "شاي", [text("name", "الاسم", L("", ""), { max: 20 }), plain("temp", "حرارة الماء °", "90"), plain("minutes", "الدقائق", "3"), plain("grams", "غرام للكوب", "3"), area("tip", "نصيحة", L("", ""))], [
+        { name: L("أخضر", "Green"), temp: "80", minutes: "2", grams: "2", tip: L("لا تستخدم ماءً يغلي حتى لا يمرّ الطعم.", "Do not use boiling water or it turns bitter.") },
+        { name: L("أسود", "Black"), temp: "95", minutes: "4", grams: "3", tip: L("أضف الحليب بعد النقع لا قبله.", "Add milk after steeping, not before.") },
+        { name: L("أبيض", "White"), temp: "75", minutes: "5", grams: "3", tip: L("يتحمّل نقعة ثانية وثالثة.", "It holds a second and third steep.") },
+        { name: L("أعشاب", "Herbal"), temp: "100", minutes: "6", grams: "4", tip: L("غطِّ الكوب أثناء النقع لتبقى الزيوت.", "Cover the cup while it steeps to keep the oils.") },
+      ], 1, 6),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "ركّب كوبك",
+    icon: "sicon-calculator",
+    name: "cup-builder",
+    props: { "min-height": "540px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("على مزاجك", "Your way")),
+      text("title", "العنوان", L("ركّب كوبك واطلب العلبة", "Build your cup, order the tin")),
+      area("text", "النص", L("", "")),
+      collection("bases", "شاي", [text("name", "الاسم", L("", ""), { max: 20 }), color("color", "لون الشاي", "#8a4b2a"), plain("price", "السعر", "30")], [
+        { name: L("شاي أحمر", "Red tea"), color: "#8a3a1f", price: "32" },
+        { name: L("شاي أخضر", "Green tea"), color: "#9aa64a", price: "38" },
+        { name: L("كرك", "Karak"), color: "#b07a4a", price: "29" },
+      ], 1, 6),
+      collection("adds", "إضافة", [text("name", "الاسم", L("", ""), { max: 20 }), color("color", "اللون", "#f3e6c8"), plain("price", "السعر", "5")], [
+        { name: L("نعناع", "Mint"), color: "#4f8a4a", price: "6" },
+        { name: L("هيل", "Cardamom"), color: "#c9c18a", price: "9" },
+        { name: L("زعفران", "Saffron"), color: "#e1a12b", price: "18" },
+        { name: L("حليب مبخّر", "Evaporated milk"), color: "#f3e6c8", price: "7" },
+      ], 0, 8),
+      text("button", "نص الزر", L("أضف للسلة", "Add to cart")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "ارتفاع المزارع",
+    icon: "sicon-location",
+    name: "garden-heights",
+    props: { "min-height": "500px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("المزارع", "Gardens")),
+      text("title", "العنوان", L("كلما ارتفعت المزرعة رقّ الطعم", "The higher the garden, the finer the taste")),
+      area("text", "النص", L("", "")),
+      collection("items", "مزرعة", [text("name", "الشاي", L("", ""), { max: 20 }), text("place", "المكان", L("", ""), { max: 30 }), plain("meters", "الارتفاع بالمتر", "1000"), image("image", "صورة صغيرة", "المقاس المقترح 200×200 بكسل. تُقص دائرية.")], [
+        { name: L("سيلاني", "Ceylon"), place: L("سريلانكا", "Sri Lanka"), meters: "1800", image: IMG.k },
+        { name: L("دارجيلنغ", "Darjeeling"), place: L("الهند", "India"), meters: "2200", image: IMG.l },
+        { name: L("آسام", "Assam"), place: L("الهند", "India"), meters: "600", image: IMG.m },
+        { name: L("كيني", "Kenyan"), place: L("كينيا", "Kenya"), meters: "1500", image: IMG.n },
+        { name: L("ريزه", "Rize"), place: L("تركيا", "Turkey"), meters: "900", image: IMG.o },
+      ], 1, 7),
+      text("note", "ملاحظة", L("الأرقام تقريبية لمتوسط ارتفاع المزارع التي نشتري منها.", "Heights are approximate averages for the gardens we buy from.")),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "رف العلب",
+    icon: "sicon-box",
+    name: "tin-shelf",
+    props: { "min-height": "560px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("العلب", "Tins")),
+      text("title", "العنوان", L("اختر الشاي والحجم", "Pick the tea and the size")),
+      area("text", "النص", L("", "")),
+      collection("items", "علبة", [text("name", "الاسم", L("", ""), { max: 24 }), text("note", "وصف قصير", L("", ""), { max: 40 }), plain("price", "سعر ٥٠ غ", "25"), image("image", "الصورة", "المقاس المقترح 600×600 بكسل.")], [
+        { name: L("إفطار الصباح", "Morning breakfast"), note: L("أسود قوي مع الحليب", "Strong black for milk"), price: "24", image: IMG.a },
+        { name: L("ياسمين", "Jasmine"), note: L("أخضر بزهر الياسمين", "Green with jasmine"), price: "32", image: IMG.b },
+        { name: L("إيرل غراي", "Earl Grey"), note: L("أسود بقشر البرغموت", "Black with bergamot"), price: "28", image: IMG.c },
+        { name: L("بابونج", "Chamomile"), note: L("زهر كامل للمساء", "Whole flowers for evening"), price: "22", image: IMG.d },
+        { name: L("ماتشا", "Matcha"), note: L("درجة الطقوس", "Ceremonial grade"), price: "69", image: IMG.e },
+        { name: L("شاي أبيض", "White tea"), note: L("براعم فضية", "Silver buds"), price: "55", image: IMG.f },
+      ], 1, 16),
+      text("button", "نص الزر", L("كل أنواع الشاي", "All teas")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "عجلة النكهة",
+    icon: "sicon-star",
+    name: "flavour-wheel",
+    props: { "min-height": "480px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("التذوق", "Tasting")),
+      text("title", "العنوان", L("ماذا ستتذوق في الكوب؟", "What will you taste?")),
+      area("text", "النص", L("", "")),
+      collection("items", "شاي", [text("name", "الاسم", L("", ""), { max: 20 }), area("notes", "النكهات (سطر لكل نكهة: الاسم : النسبة)", L("", ""))], [
+        { name: L("دارجيلنغ", "Darjeeling"), notes: L("زهري : ٤\nعنب مسكي : ٣\nخشبي : ٢\nعسل : ١", "Floral : 4\nMuscat grape : 3\nWoody : 2\nHoney : 1") },
+        { name: L("آسام", "Assam"), notes: L("مالت : ٥\nقوي : ٣\nتمر : ٢", "Malty : 5\nBold : 3\nDate : 2") },
+        { name: L("سنشا", "Sencha"), notes: L("عشبي : ٥\nبحري : ٢\nحلو : ٢\nحمضي : ١", "Grassy : 5\nMarine : 2\nSweet : 2\nCitrus : 1") },
+      ], 1, 6),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "كلام المجلس",
+    icon: "sicon-chat",
+    name: "majlis-words",
+    props: { "min-height": "420px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("من المجالس", "From the majlis")),
+      text("title", "العنوان", L("قالوا بعد الكوب الأول", "Said after the first cup")),
+      area("text", "النص", L("", "")),
+      collection("items", "رأي", [area("text", "الرأي", L("", "")), text("name", "الاسم", L("", ""), { max: 30 }), text("tea", "الشاي الذي جرّبه", L("", ""), { max: 30 }), plain("stars", "النجوم من ٥", "5")], [
+        { text: L("الدارجيلنغ رائحته تعبّي المجلس، وصار ضيوفنا يسألون عنه.", "The Darjeeling fills the majlis; guests now ask for it."), name: L("أبو فيصل", "Abu Faisal"), tea: L("دارجيلنغ", "Darjeeling"), stars: "5" },
+        { text: L("مؤقّت النقع غيّر طعم شاي الأخضر عندي تماماً.", "The steep timer changed my green tea completely."), name: L("هيا", "Haya"), tea: L("أخضر", "Green"), stars: "5" },
+        { text: L("العلبة محكمة والأوراق كاملة فعلاً.", "The tin seals tight and the leaves really are whole."), name: L("منصور", "Mansour"), tea: L("إفطار الصباح", "Morning breakfast"), stars: "4" },
+      ], 1, 9),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "أسئلة الشاي",
+    icon: "sicon-help",
+    name: "tea-faq",
+    props: { "min-height": "420px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("أسئلة", "Questions")),
+      text("title", "العنوان", L("قبل أن تطلب", "Before you order")),
+      area("text", "النص", L("", "")),
+      collection("items", "سؤال", [text("q", "السؤال", L("", ""), { max: 160 }), area("a", "الجواب", L("", ""))], [
+        { q: L("كم تبقى العلبة طازجة؟", "How long does a tin stay fresh?"), a: L("سنة كاملة مغلقة، وثلاثة أشهر بعد الفتح.", "A full year sealed, three months once opened.") },
+        { q: L("هل تبيعون أكياساً جاهزة؟", "Do you sell tea bags?"), a: L("نعم، أكياس هرمية بأوراق كاملة لمعظم الأنواع.", "Yes, pyramid bags with whole leaves for most teas.") },
+        { q: L("هل يمكن طلب عيّنات؟", "Can I order samples?"), a: L("نرسل عيّنة مجانية مع كل طلب، ويمكنك طلب صندوق تذوق.", "A free sample ships with every order, or order a tasting box.") },
+      ], 1, 12),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "أكواب الأرقام (إحصائيات)",
+    icon: "sicon-chart",
+    name: "tea-pours",
+    props: { "min-height": "300px" },
+    fields: statsFields({
+      kicker: ["بالأرقام", "In numbers"], title: ["في كل يوم كوب", "A cup every day"],
+      items: [[["٤٢", "42"], ["نوع شاي", "teas"]], [["١١", "11"], ["مزرعة نشتري منها", "gardens we buy from"]], [["٢٠٠٠٠", "20,000"], ["كوب يُسكب شهرياً", "cups poured a month"]], [["٣", "3"], ["أيام للتوصيل", "days to deliver"]]],
+    }),
+  },
+  {
+    title: "أكياس المزارع (ماركات)",
+    icon: "sicon-award",
+    name: "tea-estates",
+    props: { "min-height": "340px" },
+    fields: brandsFields({
+      kicker: ["المزارع", "Estates"], title: ["من أين يأتي الشاي", "Where the tea comes from"],
+      items: [
+        [["سيلان", "Ceylon"], ["سريلانكا", "Sri Lanka"], IMG.p],
+        [["دارجيلنغ", "Darjeeling"], ["الهند", "India"], IMG.q],
+        [["يونان", "Yunnan"], ["الصين", "China"], IMG.r],
+        [["أوجي", "Uji"], ["اليابان", "Japan"], IMG.s],
+        [["كيريتشو", "Kericho"], ["كينيا", "Kenya"], IMG.u],
+      ],
+    }),
+  },
+  {
+    title: "قائمة الضيوف (شركاء النجاح)",
+    icon: "sicon-users",
+    name: "tea-guests",
+    props: { "min-height": "300px" },
+    fields: partnersFields({
+      kicker: ["شركاء النجاح", "Our partners"], title: ["على قائمة الضيوف", "On the guest list"],
+      text: ["مقاهٍ وفنادق ومحامص تقدّم شاينا كل يوم.", "Cafés, hotels and roasters that serve our tea every day."],
+      items: [[["مقهى الحي", "The neighbourhood café"], ["تقديم", "Serving"]], [["فندق الواحة", "Oasis hotel"], ["ضيافة", "Hospitality"]], [["مختبر الجودة", "Quality lab"], ["فحص", "Testing"]], [["البريد السريع", "Express post"], ["شحن", "Delivery"]]],
+    }),
+  },
+  {
+    title: "اتصل بدار الشاي (تواصل سريع)",
+    icon: "sicon-phone",
+    name: "teahouse-call",
+    props: { "min-height": "300px" },
+    fields: contactFields({
+      kicker: ["تواصل سريع", "Quick contact"], title: ["اسأل خبير الشاي", "Ask the tea master"],
+      text: ["قل لنا ماذا تحب في الكوب ونقترح عليك الشاي المناسب.", "Tell us what you like in a cup and we suggest the right tea."],
+      phoneText: ["اتصل بنا", "Call us"], waText: ["أرسل ذوقك", "Send your taste"],
+      waMessage: ["مرحباً، أبحث عن شاي يناسبني", "Hello, I am looking for a tea that suits me"],
+      hours: ["يومياً من ٤ عصراً حتى ١٢ ليلاً", "Daily 4 pm to midnight"],
+    }),
+  },
+  {
+    title: "فوتر الصينية",
+    icon: "sicon-store",
+    name: "tea-footer",
+    props: { "min-height": "300px" },
+    fields: footerFields({
+      announce: ["عيّنة مجانية مع كل طلب — شحن مجاني فوق ١٥٠ ر.س", "Free sample in every order — free shipping over SAR 150"],
+      brand: ["استكانة", "Istikana"], mark: ["دار الشاي", "THE TEA HOUSE"],
+      about: ["متجر سعودي للشاي بالأوراق الكاملة، من المزارع إلى مجلسك.", "A Saudi whole-leaf tea store, from the gardens to your majlis."],
+      payBg: "#ffffff", payInk: "#17221a", payAccent: "#2f5d3a",
+      col1Title: ["المتجر", "Shop"],
+      col1: [[["العلب", "Tins"], "#tins"], [["ركّب كوبك", "Build a cup"], "#cup"], [["النكهات", "Flavours"], "#flavour"]],
+      col2: [[["طريقة النقع", "Brewing"], "#brew"], [["الأسئلة", "Questions"], "#faq"], [["تواصل معنا", "Contact"], "#contact"]],
+      copyright: ["© ٢٠٢٦ استكانة. جميع الحقوق محفوظة.", "© 2026 Istikana. All rights reserved."],
+      waMessage: ["مرحباً، عندي سؤال عن الشاي", "Hello, I have a question about tea"],
+      waBg: "#2f5d3a", waInk: "#ffffff", topBg: "#c8893a", topInk: "#17221a",
+    }),
+  },
+  {
+    title: "بخار الكوب (ريلز)",
+    icon: "sicon-image",
+    name: "tea-reels",
+    props: { "min-height": "560px" },
+    fields: reelsFields({ kicker: ["من الإبريق", "From the pot"], title: ["شاهد الشاي يُسكب", "Watch the tea pour"], text: ["", ""],
+      items: [
+        ["https://videos.pexels.com/video-files/5929432/5929432-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5929432/pexels-photo-5929432.jpeg?auto=compress&cs=tinysrgb&w=600", ["السكب", "The pour"], ["من الإبريق", "From the pot"], ["طريقة النقع", "How to brew"], "#brew"],
+        ["https://videos.pexels.com/video-files/5983910/5983910-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5983910/pexels-photo-5983910.jpeg?auto=compress&cs=tinysrgb&w=600", ["الأوراق", "The leaves"], ["قبل وبعد", "Before and after"], ["العلب", "Tins"], "#tins"],
+        ["https://videos.pexels.com/video-files/6073876/6073876-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/6073876/pexels-photo-6073876.jpeg?auto=compress&cs=tinysrgb&w=600", ["الجلسة", "The sitting"], ["شاي العصر", "Afternoon tea"], ["", ""], ""],
+        ["https://videos.pexels.com/video-files/6634637/6634637-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/6634637/pexels-photo-6634637.jpeg?auto=compress&cs=tinysrgb&w=600", ["التقديم", "Serving"], ["بالنعناع", "With mint"], ["ركّب كوبك", "Build a cup"], "#cup"],
+      ] }),
+  },
+  {
+    title: "كيس الخصم (نافذة الخصم)",
+    icon: "sicon-star",
+    name: "tea-offer",
+    props: { "min-height": "320px" },
+    fields: offerFields({ kicker: ["ضيافة الموسم", "Seasonal treat"], title: ["خصم على أول علبة", "Off your first tin"], text: ["أضف الكود عند الدفع ونرسل معك عيّنتين بدل واحدة.", "Add the code at checkout and we send two samples instead of one."], percent: ["٢٠٪", "20%"], code: "CHAI20", note: ["على الطلبات فوق ١٠٠ ر.س.", "On orders over SAR 100."], button: ["تسوّق الشاي", "Shop the tea"], image: IMG.g }),
+  },
+];
+
+const tail = ["tea-pours", "tea-estates", "tea-guests", "teahouse-call", "tea-offer", "tea-footer"];
+const templates = [
+  { name: "istikana", is_default: true, primary_color: "#2f5d3a", order: ["tea-bar", "chai-hero", "brew-timer", "cup-builder", "garden-heights", "tin-shelf", "flavour-wheel", "majlis-words", "tea-reels", "tea-faq", ...tail] },
+  { name: "dallah", is_default: false, primary_color: "#8a3a1f", order: ["tea-bar", "chai-hero", "tin-shelf", "flavour-wheel", "majlis-words", "tea-reels", "tea-faq", ...tail] },
+];
+
+writeBundle({
+  slug: "tw-tea-landing",
+  name: { ar: "مجموعة الشاي", en: "Tea" },
+  description: {
+    ar: "صفحتا هبوط لمتاجر الشاي. استكانة تعرض الشاي ومؤقت النقع وتركيب الكوب وارتفاع المزارع والعلب وعجلة النكهة، ودلّة تختصر الطريق إلى العلب والنكهات والآراء.",
+    en: "Two landing pages for tea stores. Istikana shows the teas, a steep timer, a cup builder, garden heights, tins and a flavour wheel. Dallah goes straight to tins, flavours and reviews.",
+  },
+}, components, templates);
