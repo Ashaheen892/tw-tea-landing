@@ -165,6 +165,19 @@ const components = [
     ],
   },
   {
+    title: "بخار الكوب (ريلز)",
+    icon: "sicon-image",
+    name: "tea-reels",
+    props: { "min-height": "560px" },
+    fields: reelsFields({ kicker: ["من الإبريق", "From the pot"], title: ["شاهد الشاي يُسكب", "Watch the tea pour"], text: ["", ""],
+      items: [
+        ["https://videos.pexels.com/video-files/5929432/5929432-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5929432/pexels-photo-5929432.jpeg?auto=compress&cs=tinysrgb&w=600", ["السكب", "The pour"], ["من الإبريق", "From the pot"], ["طريقة النقع", "How to brew"], "#brew"],
+        ["https://videos.pexels.com/video-files/5983910/5983910-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5983910/pexels-photo-5983910.jpeg?auto=compress&cs=tinysrgb&w=600", ["الأوراق", "The leaves"], ["قبل وبعد", "Before and after"], ["العلب", "Tins"], "#tins"],
+        ["https://videos.pexels.com/video-files/6073876/6073876-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/6073876/pexels-photo-6073876.jpeg?auto=compress&cs=tinysrgb&w=600", ["الجلسة", "The sitting"], ["شاي العصر", "Afternoon tea"], ["", ""], ""],
+        ["https://videos.pexels.com/video-files/6634637/6634637-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/6634637/pexels-photo-6634637.jpeg?auto=compress&cs=tinysrgb&w=600", ["التقديم", "Serving"], ["بالنعناع", "With mint"], ["ركّب كوبك", "Build a cup"], "#cup"],
+      ] }),
+  },
+  {
     title: "أسئلة الشاي",
     icon: "sicon-help",
     name: "tea-faq",
@@ -232,6 +245,13 @@ const components = [
     }),
   },
   {
+    title: "كيس الخصم (نافذة الخصم)",
+    icon: "sicon-star",
+    name: "tea-offer",
+    props: { "min-height": "320px" },
+    fields: offerFields({ kicker: ["ضيافة الموسم", "Seasonal treat"], title: ["خصم على أول علبة", "Off your first tin"], text: ["أضف الكود عند الدفع ونرسل معك عيّنتين بدل واحدة.", "Add the code at checkout and we send two samples instead of one."], percent: ["٢٠٪", "20%"], code: "CHAI20", note: ["على الطلبات فوق ١٠٠ ر.س.", "On orders over SAR 100."], button: ["تسوّق الشاي", "Shop the tea"], image: IMG.g }),
+  },
+  {
     title: "فوتر الصينية",
     icon: "sicon-store",
     name: "tea-footer",
@@ -248,26 +268,6 @@ const components = [
       waMessage: ["مرحباً، عندي سؤال عن الشاي", "Hello, I have a question about tea"],
       waBg: "#2f5d3a", waInk: "#ffffff", topBg: "#c8893a", topInk: "#17221a",
     }),
-  },
-  {
-    title: "بخار الكوب (ريلز)",
-    icon: "sicon-image",
-    name: "tea-reels",
-    props: { "min-height": "560px" },
-    fields: reelsFields({ kicker: ["من الإبريق", "From the pot"], title: ["شاهد الشاي يُسكب", "Watch the tea pour"], text: ["", ""],
-      items: [
-        ["https://videos.pexels.com/video-files/5929432/5929432-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5929432/pexels-photo-5929432.jpeg?auto=compress&cs=tinysrgb&w=600", ["السكب", "The pour"], ["من الإبريق", "From the pot"], ["طريقة النقع", "How to brew"], "#brew"],
-        ["https://videos.pexels.com/video-files/5983910/5983910-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/5983910/pexels-photo-5983910.jpeg?auto=compress&cs=tinysrgb&w=600", ["الأوراق", "The leaves"], ["قبل وبعد", "Before and after"], ["العلب", "Tins"], "#tins"],
-        ["https://videos.pexels.com/video-files/6073876/6073876-sd_506_960_25fps.mp4", "https://images.pexels.com/videos/6073876/pexels-photo-6073876.jpeg?auto=compress&cs=tinysrgb&w=600", ["الجلسة", "The sitting"], ["شاي العصر", "Afternoon tea"], ["", ""], ""],
-        ["https://videos.pexels.com/video-files/6634637/6634637-sd_540_960_25fps.mp4", "https://images.pexels.com/videos/6634637/pexels-photo-6634637.jpeg?auto=compress&cs=tinysrgb&w=600", ["التقديم", "Serving"], ["بالنعناع", "With mint"], ["ركّب كوبك", "Build a cup"], "#cup"],
-      ] }),
-  },
-  {
-    title: "كيس الخصم (نافذة الخصم)",
-    icon: "sicon-star",
-    name: "tea-offer",
-    props: { "min-height": "320px" },
-    fields: offerFields({ kicker: ["ضيافة الموسم", "Seasonal treat"], title: ["خصم على أول علبة", "Off your first tin"], text: ["أضف الكود عند الدفع ونرسل معك عيّنتين بدل واحدة.", "Add the code at checkout and we send two samples instead of one."], percent: ["٢٠٪", "20%"], code: "CHAI20", note: ["على الطلبات فوق ١٠٠ ر.س.", "On orders over SAR 100."], button: ["تسوّق الشاي", "Shop the tea"], image: IMG.g }),
   },
 ];
 
