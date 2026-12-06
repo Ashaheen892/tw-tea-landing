@@ -279,7 +279,7 @@ const templates = [
 
 writeBundle({
   slug: "tw-tea-landing",
-  name: { ar: "مجموعة الشاي", en: "Tea" },
+  name: { ar: "مجموعة الشاي", en: "Saji Tea" },
   description: {
     ar: "صفحتا هبوط لمتاجر الشاي. استكانة تعرض الشاي ومؤقت النقع وتركيب الكوب وارتفاع المزارع والعلب وعجلة النكهة، ودلّة تختصر الطريق إلى العلب والنكهات والآراء.",
     en: "Two landing pages for tea stores. Istikana shows the teas, a steep timer, a cup builder, garden heights, tins and a flavour wheel. Dallah goes straight to tins, flavours and reviews.",
